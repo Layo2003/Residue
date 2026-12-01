@@ -1,0 +1,1536 @@
+@font-face {
+    font-family: "ITC Avant Garde Gothic Pro";
+    src: url("../fonts/ITCAvantGardePro-Bk.otf") format("opentype");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow: hidden;
+}
+
+body {
+    background-color: #ffffff;
+    overflow: hidden;
+    font-family: "ITC Avant Garde Gothic Pro", sans-serif;
+    user-select: none;
+}
+
+body.allow-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* 첫 번째 화면 */
+.main-image {
+    max-width: 80%;
+    max-height: 80vh;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.main-image:hover {
+    transform: scale(1.02);
+}
+
+.main-image.drop-animation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(14vw, 130px);
+    height: auto;
+    max-width: none;
+    max-height: none;
+    transform: translate(-50%, -50%);
+    animation: dropToCenter 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.main-image.burst-pop {
+    animation: popDisappear 0.15s ease-out forwards;
+}
+
+@keyframes dropToCenter {
+    0% {
+        transform: translate(-50%, -150vh) scaleY(1.3) scaleX(0.7);
+        opacity: 0.8;
+    }
+    70% {
+        transform: translate(-50%, -45%) scaleY(0.9) scaleX(1.1);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes popDisappear {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+}
+
+/* 물방울 터지는 파티클 */
+.particle {
+    position: fixed;
+    border-radius: 50%;
+    background-color: #000;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* ----------------------------------
+   두 번째 화면: 고정 캔버스 뷰
+------------------------------------ */
+.second-screen {
+    overflow: hidden;
+}
+
+.draggable-world {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 개별 오브젝트 아이템 (고정 배치) */
+.floating-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+}
+
+.floating-item.settled {
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+}
+
+.floating-item.exploded {
+    animation: none;
+    margin-top: 0;
+}
+
+.item-label {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 0;
+    color: #111;
+    font-weight: 500;
+}
+
+/* 클릭 가능한 텍스트 스타일 */
+#item-lotus,
+#item-installation,
+#item-method,
+#item-buddhism,
+#item-research-bias,
+#item-methodology,
+#item-intro {
+    z-index: 20;
+}
+
+#item-installation {
+    z-index: 30;
+}
+
+/* 1. 공통 규칙에서는 #item-installation .item-label 제외 */
+#item-lotus .item-label,
+#item-method .item-label,
+#item-buddhism .item-label,
+#item-research-bias .item-label,
+#item-methodology .item-label,
+#item-intro .item-label {
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 4px 6px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* 2. INSTALLATION 라벨 전용 규칙을 아래에 배치 (위쪽 20px, 좌우 16px, 아래 8px) */
+#item-installation .item-label {
+    position: relative;
+    z-index: 40;
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 20px 16px 8px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#item-lotus .item-label:hover,
+#item-installation .item-label:hover,
+#item-method .item-label:hover,
+#item-buddhism .item-label:hover,
+#item-research-bias .item-label:hover,
+#item-methodology .item-label:hover,
+#item-intro .item-label:hover {
+    opacity: 0.55;
+    transform: translateY(-1px);
+}
+
+#item-intro.is-playing .item-label {
+    opacity: 0.5;
+}
+
+#item-intro.is-playing .intro-img {
+    transform: scale(1.04);
+}
+
+.item-img {
+    width: 130px;
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    transition: transform 0.25s ease;
+}
+
+/* 개별 크기 직접 지정 */
+.item-img.lotus-img {
+    width: 130px;
+}
+
+.item-img.buddhism-img {
+    width: 150px;
+}
+
+.item-img.methodology-img {
+    width: 140px;
+}
+
+.item-img.intro-img {
+    width: 90px;
+}
+
+/* ----------------------------------
+   상세 화면 오버레이 (전체 화면 채움)
+------------------------------------ */
+.detail-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.detail-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.detail-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.22) 55%,
+        rgba(0, 0, 0, 0.04) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* BUDDHISM / RESEARCH BIAS / INSTALLATION 오버레이 그라데이션 제거 */
+#buddhismOverlay::after,
+#researchBiasOverlay::after,
+#installationOverlay::after {
+    display: none;
+}
+
+/* BUDDHISM 화면: 흰 배경 + 어두운 BACK 버튼 */
+#buddhismOverlay {
+    background-color: #ffffff;
+}
+
+#buddhismOverlay .close-btn {
+    color: #111111;
+    z-index: 20;
+}
+
+/* BUDDHISM 상세 이미지: 여백 없도록 살짝 확대 */
+#buddhismOverlay .detail-image {
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    object-position: center;
+    transform: scale(1.08);
+    transform-origin: center;
+}
+
+/* BUDDHISM 엔딩크레딧 스크롤 */
+.buddhism-credits-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.92) 14%,
+        rgba(0, 0, 0, 1) 82%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.92) 14%,
+        rgba(0, 0, 0, 1) 82%,
+        transparent 100%
+    );
+}
+
+.buddhism-credits-track {
+    width: min(560px, calc(100vw - 88px));
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0 14px;
+    transform: translateY(100vh);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+#buddhismOverlay.active.is-credits-running .buddhism-credits-track {
+    opacity: 1;
+    animation: buddhismCreditsRise 120s linear forwards;
+}
+
+@keyframes buddhismCreditsRise {
+    0% {
+        transform: translateY(100vh);
+    }
+    100% {
+        transform: translateY(-135%);
+    }
+}
+
+.buddhism-credit-paragraph {
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+    color: #111111;
+    font-size: 16px;
+    line-height: 1.72;
+    letter-spacing: -0.005em;
+    text-align: center;
+}
+
+.detail-image {
+    position: relative;
+    z-index: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: bottom center;
+}
+
+.close-btn {
+    position: fixed;
+    top: 28px;
+    left: 36px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #ffffff;
+    cursor: pointer;
+    z-index: 10;
+    padding: 8px 12px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+    opacity: 0.6;
+    transform: translateX(-4px);
+}
+
+.detail-text-layer {
+    position: absolute;
+    top: 76px;
+    left: 36px;
+    right: 36px;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 48px;
+    color: rgba(255, 255, 255, 0.92);
+    pointer-events: auto;
+}
+
+.essay-col {
+    flex: 1;
+    max-width: 540px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+}
+
+.essay-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ----------------------------------
+   RESEARCH BIAS: 전체 화면 연기 + 1~6 순차 부유/소멸
+------------------------------------ */
+#researchBiasOverlay {
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+#researchBiasOverlay .close-btn {
+    color: #111111;
+    z-index: 30;
+}
+
+.smoke-canvas-wrap {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.smoke-graphic {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.95;
+    animation: smokeFullDrift 8s ease-in-out infinite alternate;
+}
+
+@keyframes smokeFullDrift {
+    0% {
+        transform: scale(1.02) translateY(6px);
+    }
+    100% {
+        transform: scale(1.05) translateY(-8px);
+    }
+}
+
+.smoke-text-stage {
+    position: relative;
+    z-index: 10;
+    width: min(880px, calc(100vw - 110px));
+    max-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    pointer-events: none;
+}
+
+.smoke-sentence {
+    font-size: 19px;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    color: #111111;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+    padding: 6px 12px;
+    border-radius: 2px;
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(18px);
+    transition:
+        opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, filter, transform;
+}
+
+.smoke-sentence.is-visible {
+    opacity: 0.96;
+    filter: blur(0px);
+    transform: translateY(0px);
+}
+
+.smoke-sentence.is-fading {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(-22px);
+    transition:
+        opacity 1.8s cubic-bezier(0.37, 0, 0.63, 1),
+        filter 1.9s cubic-bezier(0.37, 0, 0.63, 1),
+        transform 2s cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.smoke-hint {
+    position: fixed;
+    bottom: 24px;
+    right: 36px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(17, 17, 17, 0.55);
+    background: rgba(255, 255, 255, 0.7);
+    padding: 4px 8px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* ----------------------------------
+   METHODOLOGY: 흰 캔버스 + 최상단 3열 미니멀 배치 + icon.svg + 하단 BACK
+------------------------------------ */
+.methodology-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    color: #111111;
+    z-index: 2100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+.methodology-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.methodology-overlay .close-btn.methodology-back-btn {
+    top: auto;
+    bottom: 26px;
+    left: 48px;
+    color: #111111;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    opacity: 1;
+    padding: 10px 14px;
+    z-index: 2120;
+}
+
+.methodology-overlay .close-btn.methodology-back-btn:hover {
+    opacity: 0.6;
+}
+
+.methodology-canvas {
+    width: 100vw;
+    height: 100vh;
+    padding: 32px 48px 76px;
+    display: flex;
+    flex-direction: column;
+}
+
+.methodology-top-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 24px;
+}
+
+.methodology-nav-item {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #111111;
+    cursor: pointer;
+    padding: 2px 0;
+    text-align: center;
+    transition: opacity 0.2s ease;
+}
+
+.methodology-nav-item:first-child {
+    text-align: left;
+}
+
+.methodology-nav-item:last-child {
+    text-align: right;
+}
+
+.methodology-nav-item:hover,
+.methodology-nav-item.is-active {
+    opacity: 0.55;
+}
+
+.methodology-body {
+    flex: 1;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.methodology-center-icon {
+    max-width: min(26vw, 220px);
+    max-height: 32vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transform: translateX(0vw);
+}
+
+.methodology-body.has-section .methodology-center-icon {
+    display: none;
+}
+
+.methodology-buddhism-view,
+.methodology-lotus-view,
+.methodology-pods-view {
+    display: none;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.methodology-body.show-buddhism .methodology-buddhism-view,
+.methodology-body.show-lotus .methodology-lotus-view,
+.methodology-body.show-pods .methodology-pods-view {
+    display: flex;
+}
+
+.methodology-temple-img,
+.methodology-flower-img,
+.methodology-pods-img {
+    max-width: min(56vw, 680px);
+    max-height: 58vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.methodology-buddhism-text {
+    position: fixed;
+    left: 48px;
+    bottom: 84px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: #111111;
+    text-align: left;
+}
+
+.methodology-lotus-text {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 84px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: #111111;
+    text-align: left;
+}
+
+.methodology-pods-text {
+    position: fixed;
+    right: 48px;
+    bottom: 84px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: #111111;
+    text-align: left;
+}
+
+/* ----------------------------------
+   METHOD: 흰 캔버스 + 접이식 상위/하위 목록 + 우측 상세 패널
+------------------------------------ */
+.method-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    color: #111111;
+    z-index: 2150;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+.method-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.method-overlay .close-btn.method-back-btn {
+    top: auto;
+    bottom: 26px;
+    left: 48px;
+    color: #111111;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    opacity: 1;
+    padding: 10px 14px;
+    z-index: 2170;
+}
+
+.method-overlay .close-btn.method-back-btn:hover {
+    opacity: 0.6;
+}
+
+.method-canvas {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 48px 92px;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 48px;
+}
+
+.method-tree {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.method-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.method-parent-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: #111111;
+    cursor: pointer;
+    padding: 2px 0;
+    text-align: left;
+    transition: opacity 0.2s ease;
+}
+
+.method-parent-btn:hover {
+    opacity: 0.55;
+}
+
+.method-sublist {
+    display: none;
+    list-style: none;
+    padding-left: 4px;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+.method-group.is-open .method-sublist {
+    display: block;
+}
+
+.method-subitem {
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    color: #9b9b9b;
+}
+
+.method-subitem.is-interactive {
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.method-subitem.is-interactive:hover,
+.method-subitem.is-interactive.is-active {
+    color: #111111;
+    transform: translateX(3px);
+}
+
+.method-detail-panel {
+    display: none;
+    flex: 1 1 auto;
+    max-width: 820px;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 36px;
+    margin-left: auto;
+}
+
+.method-detail-panel.is-visible {
+    display: flex;
+}
+
+.method-link-thumb {
+    display: block;
+    width: 215px;
+    aspect-ratio: 4 / 5;
+    margin-top: 24px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.method-link-thumb:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.method-link-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#methodKintsugiPanel .method-link-thumb {
+    width: auto;
+    max-width: none;
+    height: auto;
+    aspect-ratio: auto;
+    overflow: visible;
+}
+
+#methodKintsugiPanel .method-link-thumb-img {
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    object-fit: unset;
+}
+
+.method-detail-panel.method-visual-panel {
+    max-width: none;
+    justify-content: flex-start;
+    align-items: flex-end;
+    margin-left: auto;
+    margin-right: -12px;
+}
+
+.method-visual-img {
+    width: min(58vw, 820px);
+    max-height: calc(100vh - 150px);
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.method-visual-img.method-sketches-img {
+    width: min(64vw, 940px);
+    max-height: calc(100vh - 132px);
+}
+
+.method-visual-img.method-making-img,
+.method-visual-img.method-exhibition-img {
+    width: min(56vw, 780px);
+    max-height: calc(100vh - 136px);
+}
+
+.method-detail-panel.method-keywords-panel {
+    justify-content: flex-end;
+    align-items: flex-end;
+    margin-left: auto;
+    margin-right: -16px;
+    padding-right: 5%;
+    padding-bottom: 12px;
+}
+
+.method-keywords-list {
+    list-style: none;
+    text-align: left;
+    font-size: clamp(24px, 2.3vw, 34px);
+    line-height: 1.26;
+    letter-spacing: -0.015em;
+    color: #111111;
+}
+
+.method-detail-panel.method-experiment-panel {
+    max-width: none;
+    min-height: calc(100vh - 132px);
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 24px;
+    margin-left: auto;
+    margin-right: 0;
+    padding-top: 8px;
+}
+
+.method-experiment-img {
+    width: min(26vw, 310px);
+    max-height: 36vh;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.method-detail-copy.method-experiment-copy {
+    margin-top: auto;
+    margin-right: 0;
+    max-width: 780px;
+}
+
+.method-experiment-title {
+    font-size: clamp(30px, 2.6vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-bottom: 18px;
+}
+
+/* Initial Idea: 우측 상단 스케치 + 우측 하단 본문 */
+.method-detail-panel.method-initial-panel {
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 48px;
+    margin-left: auto;
+    margin-right: 4%;
+    padding-top: 24px;
+}
+
+.method-initial-img {
+    width: min(30vw, 420px);
+    max-height: 36vh;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.method-detail-copy.method-initial-copy {
+    width: auto;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: 0;
+    text-align: left;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    color: #111111;
+}
+
+/* Paraffin Wax, Gelatin & Lotus Pod Experiments: 우측 상단 3분할 이미지 + 우측 하단 본문 */
+.method-detail-panel.method-wax-panel {
+    max-width: none;
+    margin-right: 0;
+    padding-top: 8px;
+    gap: 32px;
+}
+
+.method-detail-panel.method-wax-panel .method-initial-img {
+    width: min(48vw, 660px);
+    max-height: 44vh;
+}
+
+.method-detail-panel.method-wax-panel .method-detail-copy.method-initial-copy {
+    max-width: 720px;
+}
+
+/* Metal Frame: 우측 상단 세로 2컷 이미지 + 우측 하단 본문 */
+.method-detail-panel.method-metal-panel {
+    max-width: none;
+    margin-right: 0;
+    padding-top: 8px;
+    gap: 28px;
+}
+
+.method-detail-panel.method-metal-panel .method-initial-img {
+    width: min(34vw, 440px);
+    max-height: 54vh;
+}
+
+.method-detail-panel.method-metal-panel .method-detail-copy.method-initial-copy {
+    max-width: 760px;
+}
+
+/* Sound & Tube: 우측 하단 구석으로 배치 */
+.method-detail-panel.method-sound-tube-panel {
+    max-width: none;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 36px;
+    margin-left: auto;
+    margin-right: -30px;
+    padding-top: 0;
+    padding-bottom: 8px;
+}
+
+.method-sound-tube-block {
+    width: auto;
+    max-width: 780px;
+    text-align: left;
+}
+
+.method-sound-tube-block .method-experiment-title {
+    margin-bottom: 12px;
+}
+
+.method-sound-tube-block p {
+    font-size: 20px;
+    line-height: 1.45;
+    color: #111111;
+    margin: 0;
+}
+
+/* Mock-up: 우측 공백에 3D 모델 크게 배치 */
+.method-detail-panel.method-mockup-panel {
+    max-width: none;
+    justify-content: center;
+    align-items: flex-end;
+    margin-left: auto;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.method-mockup-viewer {
+    width: min(46vw, 660px);
+    height: calc(100vh - 132px);
+    background-color: transparent;
+    --poster-color: transparent;
+}
+
+.method-detail-copy {
+    width: 100%;
+    max-width: 820px;
+    margin-right: -30px;
+    text-align: left;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #111111;
+}
+
+.method-detail-copy p {
+    margin: 0 0 12px;
+}
+
+.method-detail-copy p:last-child {
+    margin-bottom: 0;
+}
+
+/* ----------------------------------
+   INSTALLATION: 전체 화면 이미지 + 가운데 반투명 캡션 + PHOTOS 버튼
+------------------------------------ */
+#installationOverlay {
+    background-color: #141414;
+    cursor: pointer;
+}
+
+#installationOverlay .close-btn {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.65);
+    border-radius: 4px;
+    z-index: 40;
+}
+
+.photos-btn {
+    position: fixed;
+    top: 26px;
+    right: 36px;
+    background-color: #ffffff;
+    color: #111111;
+    border: 1.5px solid #ffffff;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    cursor: pointer;
+    z-index: 45;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photos-btn:hover {
+    transform: translateY(-2px);
+    background-color: #f2f2f2;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.photos-btn:active {
+    transform: translateY(0px) scale(0.98);
+}
+
+.installation-image {
+    position: relative;
+    z-index: 5;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* 화면을 덮지 않고 work1.png 위 정중앙에 띄우는 반투명 캡션 레이어 */
+.caption-image-wrap {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -44%) scale(0.96);
+    max-width: min(80vw, 980px);
+    max-height: 82vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 25;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.35s ease,
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.caption-image-wrap.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+.caption-image {
+    max-width: 100%;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* 화면 하단 중앙 캡션 클릭 힌트 */
+.caption-hint {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    background-color: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 7px 16px;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    animation: captionHintPulse 3s ease-in-out infinite;
+}
+
+#installationOverlay.active .caption-hint {
+    opacity: 0.9;
+}
+
+#installationOverlay.active .caption-hint.is-hidden {
+    opacity: 0;
+    animation: none;
+}
+
+@keyframes captionHintPulse {
+    0%, 100% {
+        opacity: 0.72;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ----------------------------------
+   PHOTOS 갤러리: 고정 흰 배경 + 사진 열 스크롤 + 중앙 포커스 확대 + 여백 없는 전체화면
+------------------------------------ */
+.photos-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 2500;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+.photos-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.photos-back-btn {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 4px;
+    z-index: 2700;
+}
+
+.photos-scroll-track {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 36vh 24px 36vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.photos-scroll-track::-webkit-scrollbar {
+    display: none;
+}
+
+.photo-card {
+    width: min(360px, 68vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transform: scale(0.84);
+    opacity: 0.62;
+    transform-origin: center center;
+    transition: transform 0.14s ease-out, opacity 0.14s ease-out;
+    will-change: transform, opacity;
+}
+
+.photo-card-img {
+    width: 100%;
+    height: auto;
+    max-height: 58vh;
+    object-fit: contain;
+    display: block;
+}
+
+/* 클릭 시 여백 없는 전체화면 사진 뷰어 */
+.photo-fullscreen-view {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2650;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.photo-fullscreen-view.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.photo-fullscreen-img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .buddhism-credits-track {
+        width: calc(100vw - 44px);
+        gap: 22px;
+        padding: 0 8px;
+    }
+
+    .buddhism-credit-paragraph {
+        font-size: 14px;
+        line-height: 1.65;
+        padding: 7px 10px;
+    }
+
+    .detail-text-layer {
+        flex-direction: column;
+        gap: 18px;
+        top: 68px;
+    }
+
+    .essay-col {
+        max-width: 100%;
+        font-size: 12.5px;
+        line-height: 1.65;
+    }
+
+    .smoke-text-stage {
+        width: calc(100vw - 48px);
+        gap: 14px;
+    }
+
+    .smoke-sentence {
+        font-size: 15.5px;
+        line-height: 1.6;
+    }
+
+    .methodology-canvas {
+        padding: 28px 24px 68px;
+    }
+
+    .methodology-overlay .close-btn.methodology-back-btn {
+        bottom: 20px;
+        left: 24px;
+        font-size: 16px;
+    }
+
+    .methodology-top-nav {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .methodology-nav-item,
+    .methodology-nav-item:first-child,
+    .methodology-nav-item:last-child {
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .methodology-center-icon {
+        max-width: min(40vw, 180px);
+        max-height: 28vh;
+        transform: translateX(-3vw);
+    }
+
+    .methodology-temple-img,
+    .methodology-flower-img,
+    .methodology-pods-img {
+        max-width: min(86vw, 520px);
+        max-height: 46vh;
+    }
+
+    .methodology-buddhism-text,
+    .methodology-lotus-text,
+    .methodology-pods-text {
+        left: 24px;
+        right: 24px;
+        bottom: 72px;
+        transform: none;
+        font-size: 12.5px;
+    }
+
+    .method-canvas {
+        padding: 32px 24px 84px;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .method-detail-panel {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        align-items: flex-start;
+        margin-left: 0;
+        gap: 24px;
+    }
+
+    .method-link-thumb {
+        width: 150px;
+    }
+
+    #methodKintsugiPanel .method-link-thumb-img {
+        max-width: 100%;
+    }
+
+    .method-detail-panel.method-visual-panel {
+        margin-right: 0;
+        align-items: flex-start;
+    }
+
+    .method-visual-img {
+        width: 100%;
+        max-height: 55vh;
+    }
+
+    .method-visual-img.method-sketches-img {
+        width: 100%;
+        max-height: 60vh;
+    }
+
+    .method-visual-img.method-making-img,
+    .method-visual-img.method-exhibition-img {
+        width: 100%;
+        max-height: 62vh;
+    }
+
+    .method-detail-panel.method-keywords-panel {
+        justify-content: flex-end;
+        align-items: flex-end;
+        margin-left: auto;
+        margin-right: -16px;
+        padding-right: 0;
+        padding-bottom: 12px;
+    }
+
+    .method-keywords-list {
+        font-size: 24px;
+    }
+
+    .method-detail-panel.method-experiment-panel {
+        min-height: auto;
+        margin-right: 0;
+        align-items: flex-start;
+        gap: 24px;
+        padding-top: 0;
+    }
+
+    .method-experiment-img {
+        width: min(64vw, 280px);
+        max-height: 36vh;
+        margin-right: -1px;
+    }
+
+    .method-detail-copy.method-experiment-copy {
+        margin-top: 0;
+        max-width: 100%;
+        font-size: 17px;
+    }
+
+    .method-experiment-title {
+        font-size: 26px;
+    }
+
+    .method-detail-panel.method-initial-panel {
+        margin-right: 0;
+        align-items: flex-start;
+        gap: 24px;
+        padding-top: 0;
+    }
+
+    .method-initial-img {
+        width: min(74vw, 340px);
+        max-height: 36vh;
+    }
+
+    .method-detail-copy.method-initial-copy {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .method-detail-panel.method-sound-tube-panel {
+        margin-right: 0;
+        padding-top: 8px;
+        padding-bottom: 0;
+        gap: 28px;
+    }
+
+    .method-sound-tube-block p {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .method-detail-panel.method-mockup-panel {
+        margin-right: 0;
+        align-items: center;
+    }
+
+    .method-mockup-viewer {
+        width: 100%;
+        height: 58vh;
+    }
+
+    .method-overlay .close-btn.method-back-btn {
+        bottom: 20px;
+        left: 24px;
+        font-size: 16px;
+    }
+
+    .method-parent-btn {
+        font-size: 18px;
+    }
+
+    .method-subitem {
+        font-size: 16px;
+    }
+
+    .photos-btn {
+        top: 24px;
+        right: 20px;
+        font-size: 12px;
+        padding: 8px 16px;
+    }
+
+    .caption-image-wrap {
+        max-width: 92vw;
+        max-height: 76vh;
+    }
+
+    .caption-image {
+        max-height: 76vh;
+    }
+
+    .caption-hint {
+        bottom: 22px;
+        font-size: 10px;
+        letter-spacing: 1.8px;
+        padding: 6px 14px;
+    }
+
+    .photo-card {
+        width: min(300px, 78vw);
+    }
+}

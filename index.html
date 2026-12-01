@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+    <!-- 첫 번째 화면 -->
+    <section class="screen first-screen">
+        <img src="content/main.svg" alt="Main Graphic" id="mainImage" class="main-image">
+    </section>
+
+    <!-- 두 번째 화면 -->
+    <section class="screen second-screen" id="nextSection">
+        <div class="draggable-world" id="world">
+            <!-- 요소 1: LOTUS -->
+            <div class="floating-item" id="item-lotus" data-pos-x="-39" data-pos-y="-28">
+                <span class="item-label">LOTUS</span>
+                <img src="content/1.svg" alt="Lotus" class="item-img lotus-img">
+            </div>
+            <!-- 요소 2: INSTALLATION -->
+            <div class="floating-item" id="item-installation" data-pos-x="-14" data-pos-y="-8">
+                <span class="item-label">INSTALLATION</span>
+                <img src="content/2.svg" alt="Installation" class="item-img">
+            </div>
+            <!-- 요소 3: METHOD -->
+            <div class="floating-item" id="item-method" data-pos-x="35" data-pos-y="-28">
+                <span class="item-label">METHOD</span>
+                <img src="content/3.svg" alt="Method" class="item-img">
+            </div>
+            <!-- 요소 4: RESEARCH BIAS -->
+            <div class="floating-item" id="item-research-bias" data-pos-x="-36" data-pos-y="25">
+                <span class="item-label">RESEARCH BIAS</span>
+                <img src="content/4.svg" alt="Research Bias" class="item-img">
+            </div>
+            <!-- 요소 5: BUDDHISM -->
+            <div class="floating-item" id="item-buddhism" data-pos-x="8" data-pos-y="27">
+                <span class="item-label">BUDDHISM</span>
+                <img src="content/5.svg" alt="Buddhism" class="item-img buddhism-img">
+            </div>
+            <!-- 요소 6: METHODOLOGY -->
+            <div class="floating-item" id="item-methodology" data-pos-x="37" data-pos-y="10">
+                <span class="item-label">METHODOLOGY</span>
+                <img src="content/6.svg" alt="Methodology" class="item-img methodology-img">
+            </div>
+            <!-- 요소 7: INTRO -->
+           <!-- 요소 7: INTRO -->
+           <div class="floating-item" id="item-intro" data-pos-x="15" data-pos-y="-4">
+            <span class="item-label">INTRO</span>
+            <img src="content/intro.svg" alt="Intro" class="item-img intro-img">
+        </div>
+        </div>
+    </section>
+
+    <!-- LOTUS 상세 페이지 오버레이 화면 -->
+    <div class="detail-overlay" id="detailOverlay">
+        <button type="button" class="close-btn" id="closeOverlayBtn">← BACK</button>
+        <img src="" alt="Detail View" id="detailImage" class="detail-image">
+
+        <div class="detail-text-layer">
+            <p class="essay-col essay-left">
+                The lotus is a symbol deeply connected to Buddhist philosophy.
+                It grows in ponds and swamps filled with mud. Its roots are anchored in the mud, while its stem rises above the water to bloom into a beautiful flower. In Buddhism, the mud symbolises the suffering and afflictions of the world we live in, while the lotus that blooms from it represents wisdom and compassion, symbolising the journey of a practitioner towards enlightenment.
+            </p>
+            <div class="essay-col essay-right">
+                <p>
+                    The lotus also has the unique characteristic of producing flowers and fruit at the same time. This illustrates how cause and effect are not separate, but interconnected.
+                </p>
+                <p>
+                    Our lives and human relationships share a similar quality. Every connection arises from its own causes and conditions, and we sometimes experience pain as relationships come to an end. However, just as the lotus grows from the mud and blooms into a new flower, a relationship that has ended may not disappear completely, but continue to exist in another form through our memories and experiences.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUDDHISM 상세 페이지 오버레이 화면 -->
+    <div class="detail-overlay" id="buddhismOverlay">
+        <button type="button" class="close-btn" id="closeBuddhismBtn">← BACK</button>
+        <img src="" alt="Buddhism Detail View" id="buddhismDetailImage" class="detail-image">
+
+        <div id="buddhismCreditsStage" class="buddhism-credits-stage" aria-hidden="true">
+            <div class="buddhism-credits-track">
+                <p class="buddhism-credit-paragraph">
+                    In Buddhism, In-Yeon (因緣) refers to the coming together of causes and conditions. In (因) is the direct cause that produces an outcome, while Yeon (緣) refers to the surrounding conditions that allow that cause to develop. This means that no existence or event is entirely independent, but rather comes into being through various causes and conditions. When these conditions come together, something arises, and when they cease to exist, that particular form changes or disappears. The term is also commonly used to describe encounters and relationships between people. Sijeol In-Yeon (時節因緣), for example, refers to a connection that comes together when the time and conditions are right.
+                </p>
+                <p class="buddhism-credit-paragraph">
+                    This idea is closely related to Yeon-gi (緣起), or Dependent Origination, one of the fundamental teachings of Buddhism. It explains that all phenomena arise, change, and disappear through the interconnection of countless causes and conditions. Nothing exists entirely on its own; everything is shaped by its relationships with other things.
+                </p>
+                <p class="buddhism-credit-paragraph">
+                    Another important Buddhist teaching is Mu-sang (無常), or Impermanence. It describes how all things are constantly arising, changing, and disappearing. Nothing remains in the same state forever, including both physical and mental phenomena. Although it is sometimes understood as the transience of life, impermanence in Buddhism is not simply about loss or disappearance. It is an understanding of the ever-changing nature of reality, encouraging us to let go of attachment and see things as they are.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESEARCH BIAS 상세 페이지 오버레이 화면 -->
+    <div class="detail-overlay" id="researchBiasOverlay">
+        <button type="button" class="close-btn" id="closeResearchBiasBtn">← BACK</button>
+
+        <div class="smoke-canvas-wrap">
+            <img src="content/smoke.svg" alt="Smoke Graphic" class="smoke-graphic">
+        </div>
+
+        <div class="smoke-text-stage" id="smokeTextStage">
+            <p class="smoke-sentence">1. I may interpret the concept of Sijeol In-Yeon through my personal experiences with relationships and separation</p>
+            <p class="smoke-sentence">2. I already place emphasis on the idea that something remains after a relationship ends, which may prevent me from fully exploring the possibility that a relationship can disappear completely.</p>
+            <p class="smoke-sentence">3. I mainly approach the concept of Sijeol In-Yeon in the context of human relationships, which may lead me to overlook its meanings in other contexts.</p>
+            <p class="smoke-sentence">4. Focusing on the Buddhist concept of In-Yeon may lead me to interpret the beginning and end of relationships as matters of fate or natural processes.</p>
+            <p class="smoke-sentence">5. I focus on expressing the invisible traces and transformations of relationships through physical forms.</p>
+            <p class="smoke-sentence">6. Aspects that are difficult to represent physically, such as memories, emotions, and personal experiences, may receive less attention in my research.</p>
+        </div>
+
+        <span class="smoke-hint" id="smokeHint">CLICK ANYWHERE · DRIFT INTO SMOKE</span>
+    </div>
+
+    <!-- METHODOLOGY 상세 페이지 오버레이 화면 -->
+    <div class="methodology-overlay" id="methodologyOverlay">
+        <button type="button" class="close-btn methodology-back-btn" id="closeMethodologyBtn">← BACK</button>
+
+        <div class="methodology-canvas">
+            <header class="methodology-top-nav" aria-label="Methodology Sections">
+                <button type="button" class="methodology-nav-item" data-method-section="buddhism">Connection to Buddhism</button>
+                <button type="button" class="methodology-nav-item" data-method-section="lotus">The Lotus</button>
+                <button type="button" class="methodology-nav-item" data-method-section="seed-pod">Seed Pod Exploration</button>
+            </header>
+
+            <div class="methodology-body" id="methodologyBody">
+                <img src="content/icon.svg" alt="Methodology Icon" class="methodology-center-icon" id="methodologyCenterIcon">
+
+                <div class="methodology-buddhism-view" id="methodologyBuddhismView">
+                    <img src="content/temple.png" alt="Temple" class="methodology-temple-img">
+                    <p class="methodology-buddhism-text">
+                        Exploring the flow of relationships,<br>
+                        Including their beginnings and endings,<br>
+                        through the Buddhist concept of Sijeol In-Yeon.
+                    </p>
+                </div>
+
+                <div class="methodology-lotus-view" id="methodologyLotusView">
+                    <img src="content/flower.png" alt="The Lotus Flower" class="methodology-flower-img">
+                    <p class="methodology-lotus-text">
+                        Researching the symbolic meaning of the lotus<br>
+                        in Buddhism and connecting it<br>
+                        to human relationships through analogy.
+                    </p>
+                </div>
+
+                <div class="methodology-pods-view" id="methodologyPodsView">
+                    <img src="content/pods.png" alt="Seed Pod Exploration" class="methodology-pods-img">
+                    <p class="methodology-pods-text">
+                        Exploring the abstract idea of relationships<br>
+                        gradually eroding and changing<br>
+                        by transforming the form of the lotus seed pod.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- METHOD 상세 페이지 오버레이 화면 -->
+    <div class="method-overlay" id="methodOverlay">
+        <button type="button" class="close-btn method-back-btn" id="closeMethodBtn">← BACK</button>
+
+        <div class="method-canvas">
+            <ul class="method-tree">
+                <li class="method-group">
+                    <button type="button" class="method-parent-btn" aria-expanded="false">References</button>
+                    <ul class="method-sublist">
+                        <li class="method-subitem is-interactive" data-method-ref="broken-ships">(1) Museum of Broken Relationships</li>
+                        <li class="method-subitem is-interactive" data-method-ref="kintsugi">(2) Kintsugi</li>
+                        <li class="method-subitem is-interactive" data-method-ref="visual-references">(3) Visual References</li>
+                    </ul>
+                </li>
+
+                <li class="method-group">
+                    <button type="button" class="method-parent-btn" aria-expanded="false">Concept Development</button>
+                    <ul class="method-sublist">
+                        <li class="method-subitem is-interactive" data-method-ref="initial-questions">(1) Initial Questions</li>
+                        <li class="method-subitem is-interactive" data-method-ref="keywords">(2) Keywords</li>
+                    </ul>
+                </li>
+
+                <li class="method-group">
+                    <button type="button" class="method-parent-btn" aria-expanded="false">Sketching</button>
+                    <ul class="method-sublist">
+                        <li class="method-subitem is-interactive" data-method-ref="visual-experiment">(1) Visual Experiment</li>
+                        <li class="method-subitem is-interactive" data-method-ref="initial-idea">(2) Initial Idea</li>
+                        <li class="method-subitem is-interactive" data-method-ref="sketches">(3) Sketches</li>
+                    </ul>
+                </li>
+
+                <li class="method-group">
+                    <button type="button" class="method-parent-btn" aria-expanded="false">Material Research & Experiments</button>
+                    <ul class="method-sublist">
+                        <li class="method-subitem is-interactive" data-method-ref="material-experiments">(1) Paraffin Wax, Gelatin & Lotus Pod Experiments</li>
+                    </ul>
+                </li>
+
+                <li class="method-group">
+                    <button type="button" class="method-parent-btn" aria-expanded="false">Structure Development</button>
+                    <ul class="method-sublist">
+                        <li class="method-subitem is-interactive" data-method-ref="metal-frame">(1) Metal Frame</li>
+                        <li class="method-subitem is-interactive" data-method-ref="sound-tube">(2) Sound & Tube</li>
+                        <li class="method-subitem is-interactive" data-method-ref="mock-up">(3) Mock-up</li>
+                        <li class="method-subitem is-interactive" data-method-ref="making-process">(4) Making Process</li>
+                        <li class="method-subitem is-interactive" data-method-ref="exhibition-sketch">(5) Exhibition Sketch</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <aside class="method-detail-panel" id="methodBrokenShipsPanel" aria-live="polite">
+                <a
+                    href="https://brokenships.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="method-link-thumb"
+                    title="Open Museum of Broken Relationships"
+                >
+                    <img src="content/brokenships.png" alt="Museum of Broken Relationships Thumbnail" class="method-link-thumb-img">
+                </a>
+
+                <div class="method-detail-copy">
+                    <p>
+                        The project collects and exhibits objects donated by people to represent relationships that have ended,
+                        along with the personal stories behind them.<br> The collection includes rings, letters, clothes, toys, photographs,
+                        and even seemingly ordinary objects.<br> It helped me understand how personal objects can carry memories<br>
+                        and represent the remains of a relationship.
+                    </p>
+                </div>
+            </aside>
+
+            <aside class="method-detail-panel" id="methodKintsugiPanel" aria-live="polite">
+                <a
+                    href="https://en.wikipedia.org/wiki/Kintsugi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="method-link-thumb"
+                    title="Kintsugi"
+                >
+                    <img src="content/kintsugi.png" alt="Kintsugi Thumbnail" class="method-link-thumb-img">
+                </a>
+
+                <div class="method-detail-copy">
+                    <p>
+                        Kintsugi is a traditional Japanese technique of repairing broken pottery with lacquer<br>and finishing the cracks with gold or silver powder.<br>
+                        It is connected to the Japanese philosophy of Wabi-sabi, <br>which embraces imperfections rather than trying to hide them.<br>
+                        Instead of removing the traces of damage,<br> Kintsugi treats them as part of the object's history and beauty.<br>
+                        This idea connects to the theme of the project:<br>
+                         even when a relationship comes to an end, its value and meaning can still remain.<br>
+                    </p>
+                </div>
+            </aside>
+
+            <aside class="method-detail-panel method-visual-panel" id="methodVisualPanel" aria-live="polite">
+                <img src="content/visual.png" alt="Visual References" class="method-visual-img">
+            </aside>
+
+            <aside class="method-detail-panel method-visual-panel" id="methodQuestionsPanel" aria-live="polite">
+                <img src="content/question.png" alt="Initial Questions" class="method-visual-img">
+            </aside>
+
+            <aside class="method-detail-panel method-keywords-panel" id="methodKeywordsPanel" aria-live="polite">
+                <ol class="method-keywords-list">
+                    <li>1. fate</li>
+                    <li>2. connection</li>
+                    <li>3. Erosion</li>
+                    <li>4. Memory</li>
+                    <li>5. Trace</li>
+                </ol>
+            </aside>
+
+            <aside class="method-detail-panel method-experiment-panel" id="methodVisualExperimentPanel" aria-live="polite">
+                <img src="content/ex.png" alt="Burning Incense Visual Experiment" class="method-experiment-img">
+
+                <div class="method-detail-copy method-experiment-copy">
+                    <h2 class="method-experiment-title">Burning Incense</h2>
+                    <p>
+                        The incense burning process was filmed, and different frames were layered<br>
+                        by adjusting their opacity and colours to show how its form changes over time.<br>
+                        As the incense burns, it gradually loses its shape until only ash remains.<br>
+                        Although its original form disappears, traces are still left behind.<br>
+                        This process reflects how relationships change over time.<br>
+                        People meet, become close, and share experiences,<br>
+                        but eventually they may drift apart. Even after a relationship ends,<br>
+                        the memories and experiences remain,<br>
+                        just like the traces left behind by the burning incense.
+                    </p>
+                </div>
+            </aside>
+
+            <aside class="method-detail-panel method-initial-panel" id="methodInitialIdeaPanel" aria-live="polite">
+                <img src="content/initial.png" alt="Initial Idea Sketch" class="method-initial-img">
+
+                <div class="method-detail-copy method-initial-copy">
+                    <p>
+                        Initially, I wanted to represent relationships as expired products,
+                        focusing on the idea of an expiration date.
+                        I imagined a stand where relationships
+                        could be displayed and sold like products,
+                         each with its own expiration date.<br>
+                        This was an early approach to exploring the idea 
+                        that relationships may only last for a certain period of time.
+                    </p>
+                </div>
+            </aside>
+
+            <aside class="method-detail-panel method-visual-panel" id="methodSketchesPanel" aria-live="polite">
+                <img src="content/sketch.png" alt="Sketches" class="method-visual-img method-sketches-img">
+            </aside>
+
+            <aside class="method-detail-panel method-initial-panel method-wax-panel" id="methodMaterialExperimentsPanel" aria-live="polite">
+                <img src="content/wax.png" alt="Paraffin Wax, Gelatin & Lotus Pod Experiments" class="method-initial-img">
+
+                <div class="method-detail-copy method-initial-copy">
+                    <p>
+                        Paraffin wax and gelatin were melted and applied to the lotus pods in different thicknesses.
+                        The coated pods were then placed in hot water to observe how the materials melted
+                        at different rates depending on their thickness.
+                    </p>
+                </div>
+            </aside>
+
+            <aside class="method-detail-panel method-initial-panel method-metal-panel" id="methodMetalFramePanel" aria-live="polite">
+                <img src="content/metal.png" alt="Metal Frame" class="method-initial-img">
+
+                <div class="method-detail-copy method-initial-copy">
+                    <p>
+                        The initial idea was to connect the metal frames to create a circular structure,
+                        representing the flow of relationships. However, due to technical difficulties,
+                        each frame was made as a separate pedestal.<br>
+                        Instead, the circular structure was expressed through the arrangement<br> of the pedestals.
+                    </p>
+                </div>
+            </aside>
+
+            <aside class="method-detail-panel method-sound-tube-panel" id="methodSoundTubePanel" aria-live="polite">
+                <div class="method-sound-tube-block">
+                    <h2 class="method-experiment-title">Sound</h2>
+                    <p>
+                        Water dripping sounds were added to create the impression of real flowing water
+                        and help the audience become more immersed in the exhibition space.
+                    </p>
+                </div>
+
+                <div class="method-sound-tube-block">
+                    <h2 class="method-experiment-title">Tube</h2>
+                    <p>
+                        The openings of the four bottles were connected with tubes to show<br>
+                        how the entire installation forms one continuous cycle.<br>
+                        The initial idea was to make water flow continuously through the tubes,<br>
+                        but this was difficult to achieve due to technical limitations.<br> Instead,
+                        water was poured directly into the tubes to create the impression of flowing water.
+                    </p>
+                </div>
+            </aside>
+
+            <aside class="method-detail-panel method-mockup-panel" id="methodMockUpPanel" aria-live="polite">
+                <model-viewer
+                    id="mockupViewer"
+                    class="method-mockup-viewer"
+                    src="content/mock.glb"
+                    alt="Installation Mock-up 3D Model"
+                    camera-controls
+                    touch-action="pan-y"
+                    shadow-intensity="0.6"
+                    exposure="1"
+                    interaction-prompt="none"
+                ></model-viewer>
+            </aside>
+
+            <aside class="method-detail-panel method-visual-panel method-making-panel" id="methodMakingProcessPanel" aria-live="polite">
+                <img src="content/making.png" alt="Making Process" class="method-visual-img method-making-img">
+            </aside>
+
+            <aside class="method-detail-panel method-visual-panel method-exhibition-panel" id="methodExhibitionSketchPanel" aria-live="polite">
+                <img src="content/final.png" alt="Exhibition Sketch" class="method-visual-img method-exhibition-img">
+            </aside>
+        </div>
+    </div>
+
+    <!-- INSTALLATION 상세 페이지 오버레이 화면 -->
+    <div class="detail-overlay" id="installationOverlay">
+        <button type="button" class="close-btn" id="closeInstallationBtn">← BACK</button>
+        <button type="button" class="photos-btn" id="photosBtn">PHOTOS</button>
+        <img src="" alt="Installation Work 1" id="installationImage" class="installation-image">
+
+        <div class="caption-image-wrap" id="installationCaptionWrap">
+            <img src="" alt="Installation Caption" id="installationCaptionImage" class="caption-image">
+        </div>
+
+        <span class="caption-hint" id="captionHint">CLICK FOR CAPTION</span>
+    </div>
+
+    <!-- INSTALLATION PHOTOS 갤러리 오버레이 화면 -->
+    <div class="photos-overlay" id="photosOverlay">
+        <button type="button" class="close-btn photos-back-btn" id="closePhotosBtn">← BACK</button>
+
+        <div class="photos-scroll-track" id="photosScrollTrack">
+            <div class="photo-card"><img src="content/p1.JPG" alt="Photo 1" class="photo-card-img"></div>
+            <div class="photo-card"><img src="content/p2.JPG" alt="Photo 2" class="photo-card-img"></div>
+            <div class="photo-card"><img src="content/p3.JPG" alt="Photo 3" class="photo-card-img"></div>
+            <div class="photo-card"><img src="content/p4.JPG" alt="Photo 4" class="photo-card-img"></div>
+            <div class="photo-card"><img src="content/p5.JPG" alt="Photo 5" class="photo-card-img"></div>
+            <div class="photo-card"><img src="content/p6.JPG" alt="Photo 6" class="photo-card-img"></div>
+            <div class="photo-card"><img src="content/p7.JPG" alt="Photo 7" class="photo-card-img"></div>
+            <div class="photo-card"><img src="content/p8.JPG" alt="Photo 8" class="photo-card-img"></div>
+        </div>
+
+        <!-- 사진 클릭 시 전체화면 뷰어 -->
+        <div class="photo-fullscreen-view" id="photoFullscreenView">
+            <img src="" alt="Fullscreen Photo" id="photoFullscreenImg" class="photo-fullscreen-img">
+        </div>
+    </div>
+</body>
+</html>

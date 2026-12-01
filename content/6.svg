@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_2" data-name="레이어 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154.48 154.48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g id="_레이어_1-2" data-name="레이어 1">
+    <g>
+      <circle cx="77.24" cy="77.24" r="77.24"/>
+      <circle class="cls-1" cx="71.12" cy="32.51" r="16.47"/>
+      <circle class="cls-1" cx="29.81" cy="77.24" r="16.47"/>
+      <circle class="cls-1" cx="122.09" cy="53.2" r="16.47"/>
+      <circle class="cls-1" cx="116.57" cy="101.03" r="16.47"/>
+      <circle class="cls-1" cx="56.77" cy="117.49" r="16.47"/>
+    </g>
+  </g>
+</svg>
